@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Smartphone Auto-Brightness — Teddy Rauchway</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Page-only styles: equations and MATLAB figures */
+  .eq-block {
+    max-width: 720px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding: 22px 24px;
+    margin: 0 0 40px;
+  }
+  .eq-label {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: 14px;
+  }
+  .eq {
+    font-family: 'Cambria Math', 'STIX Two Math', 'Times New Roman', serif;
+    font-size: 1.3rem;
+    color: var(--text);
+    line-height: 2.6;
+    margin: 0 0 6px;
+  }
+  .eq:last-of-type { margin-bottom: 0; }
+  .eq i { font-style: italic; }
+  .eq .nw { white-space: nowrap; }
+  .frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    line-height: 1.25;
+  }
+  .frac > span { padding: 0 0.2em; }
+  .frac > span:first-child { border-bottom: 1px solid var(--text-dim); }
+  .eq-note {
+    font-size: 0.9rem;
+    color: var(--text-dim);
+    margin: 16px 0 0;
+  }
+  .eq-note + .eq-note { margin-top: 8px; }
+  .plot-fig {
+    max-width: 860px;
+    margin: 0 0 40px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .plot-fig a { display: block; background: #fff; padding: 10px; }
+  .plot-fig img { display: block; width: 100%; height: auto; }
+  .plot-fig figcaption {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .plot-fig figcaption strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
+  .code-link {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    color: var(--signal-blue);
+    text-decoration: underline;
+    text-decoration-color: var(--border-strong);
+    word-break: break-word;
+  }
+  .code-link:hover { color: var(--text); }
+  .next-list { max-width: 720px; margin: 0 0 40px; padding-left: 1.2em; color: var(--text-dim); }
+  .next-list li { margin-bottom: 12px; }
+  .next-list strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 560px) {
+    .eq-block { padding: 18px 16px; }
+    .eq { font-size: 1.1rem; }
+    .plot-fig a { padding: 6px; }
+  }
+</style>
+</head>
+<body class="project-page">
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-mark">T.R.</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">← Back to Portfolio</a>
+      <a href="assets/resume.pdf" class="nav-resume" download>Resume ↓</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero-text">
+  <span class="bracket bracket-tl" aria-hidden="true"></span>
+  <span class="bracket bracket-tr" aria-hidden="true"></span>
+  <span class="bracket bracket-bl" aria-hidden="true"></span>
+  <span class="bracket bracket-br" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <p class="eyebrow">MAE 3260 SYSTEM DYNAMICS · CORNELL · FALL 2026</p>
+    <h1>Smartphone Auto-Brightness</h1>
+    <p class="hero-thesis">Led the frequency-domain and closed-loop control analysis of a smartphone's ambient-light smoothing filter in MATLAB, within a two-person team.</p>
+  </div>
+  <div class="hero-callout" aria-hidden="true">
+    <span class="dim-line"></span>
+    <span class="callout-label">SETTLING TIME: 8.0 s → 1.96 s</span>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 01 ============ -->
+<section class="chapter" id="chapter-01">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 01</span>
+    <h2>The Problem</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="title-block chapter-info">
+      <div class="tb-row tb-title"><span>PROJECT</span><strong>Frequency-Domain &amp; PI Feedback Control</strong></div>
+      <div class="tb-row"><span>COURSE</span><span>MAE 3260 System Dynamics, Cornell University</span></div>
+      <div class="tb-row"><span>ROLE</span><span>Led frequency-domain and closed-loop analysis (two-person team)</span></div>
+      <div class="tb-row"><span>TIMELINE</span><span>Fall 2026</span></div>
+      <div class="tb-row"><span>TOOLS</span><span>MATLAB, Control System Toolbox (tf, bode, margin, feedback, lsim, stepinfo)</span></div>
+    </div>
+
+    <p class="chapter-desc">
+      A phone's auto-brightness reads an ambient-light sensor and sets screen brightness from it. The sensor
+      sees everything: 120 Hz flicker from mains-powered lights, a hand or a passing shadow, and real changes
+      like walking from indoors into sunlight. The controller has to ignore the flicker and brief shadows but
+      still react quickly when the lighting really changes.
+    </p>
+    <p class="chapter-desc">
+      My part was the frequency-domain and closed-loop work: showing with Bode analysis what the smoothing
+      filter passes and blocks, then designing a PI feedback loop around it and measuring how much faster
+      and steadier it is.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 ============ -->
+<section class="chapter" id="chapter-02">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 02</span>
+    <h2>The Model</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      The light-smoothing filter is modeled as a first-order low-pass with time constant τ = 2 s, normalized
+      so it has unity DC gain. Lighting disturbances enter at the input, scaled into percent brightness.
+    </p>
+
+    <div class="eq-block">
+      <span class="eq-label">PLANT: SMOOTHING FILTER</span>
+      <div class="eq"><i>P</i>(<i>s</i>) = <span class="frac"><span>1</span><span><i>τs</i> + 1</span></span>,&nbsp; <i>τ</i> = 2 s</div>
+      <p class="eq-note">At τ = 2 s the filter attenuates 120 Hz mains flicker by 63.6 dB and 1 Hz flicker by 22.0 dB, but a 3 s shadow (about 0.33 Hz) by only 12.7 dB, so slow shadows still get through.</p>
+    </div>
+
+    <div class="eq-block">
+      <span class="eq-label">PI DESIGN BY POLE-ZERO CANCELLATION</span>
+      <div class="eq"><i>C</i>(<i>s</i>) = <i>K<sub>p</sub></i> + <span class="frac"><span><i>K<sub>i</sub></i></span><span><i>s</i></span></span> = <i>K<sub>p</sub></i><span class="frac"><span><i>s</i> + <i>K<sub>i</sub></i>/<i>K<sub>p</sub></i></span><span><i>s</i></span></span></div>
+      <div class="eq">Choose <i>K<sub>i</sub></i>/<i>K<sub>p</sub></i> = 1/<i>τ</i> &nbsp;⇒&nbsp; <span class="nw"><i>L</i>(<i>s</i>) = <i>C</i>(<i>s</i>)<i>P</i>(<i>s</i>) = <span class="frac"><span><i>K<sub>p</sub></i></span><span><i>τs</i></span></span></span></div>
+      <div class="eq"><i>T</i>(<i>s</i>) = <span class="frac"><span><i>L</i></span><span>1 + <i>L</i></span></span> = <span class="frac"><span>1</span><span>(<i>τ</i>/<i>K<sub>p</sub></i>)<i>s</i> + 1</span></span></div>
+      <p class="eq-note">The controller zero sits on the plant pole at −1/τ and cancels it, leaving a pure integrator in the loop. The closed loop is first order with time constant τ/K<sub>p</sub>, so it cannot overshoot, and the loop phase is −90° everywhere, giving a 90° phase margin.</p>
+      <p class="eq-note">With K<sub>p</sub> = 4 and K<sub>i</sub> = 2: closed-loop pole at s = −2 (time constant 0.5 s), crossover at 2 rad/s, infinite gain margin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 ============ -->
+<section class="chapter" id="chapter-03">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 03</span>
+    <h2>Figures</h2>
+  </div>
+
+  <div class="chapter-body">
+    <figure class="plot-fig" style="max-width: 640px;">
+      <a href="assets/autobrightness/Fig4_OpenLoop_Bode.png" target="_blank" rel="noopener"><img src="assets/autobrightness/Fig4_OpenLoop_Bode.png" alt="Bode magnitude and phase of the first-order filter for time constants of 0.5, 2 and 5 seconds" loading="lazy"></a>
+      <figcaption><strong>FIGURE 4 · OPEN-LOOP BODE, τ = 0.5 / 2 / 5 s</strong>A larger τ pushes the corner frequency down and blocks more flicker, but the same slow roll-off means shadows below about 0.5 rad/s pass almost untouched, and the response gets slower.</figcaption>
+    </figure>
+
+    <figure class="plot-fig">
+      <a href="assets/autobrightness/Fig5_ClosedLoop_Step_Disturbance.png" target="_blank" rel="noopener"><img src="assets/autobrightness/Fig5_ClosedLoop_Step_Disturbance.png" alt="Left: step responses from 0 to 80 percent brightness for open loop, P only and PI. Right: response to a minus 60 percent step disturbance at 1 second." loading="lazy"></a>
+      <figcaption><strong>FIGURE 5 · CLOSED-LOOP STEP AND STEP DISTURBANCE</strong>PI reaches the 80% target in about 2 s with no overshoot, while P-only stalls at 64% and the open loop takes about 8 s; after a sustained lighting drop, PI climbs back to 80% while P-only stays 12 points low and the open loop sinks to 20%.</figcaption>
+    </figure>
+
+    <figure class="plot-fig">
+      <a href="assets/autobrightness/Fig6_Disturbance_Bode.png" target="_blank" rel="noopener"><img src="assets/autobrightness/Fig6_Disturbance_Bode.png" alt="Disturbance-to-output magnitude for open loop, P only and PI control" loading="lazy"></a>
+      <figcaption><strong>FIGURE 6 · DISTURBANCE-TO-OUTPUT MAGNITUDE |Y/D|</strong>The integrator drives PI's low-frequency gain toward zero (rising at +20 dB/decade), so slow and sustained lighting changes are rejected completely, while above about 10 rad/s all three curves merge and the filter alone handles flicker.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 ============ -->
+<section class="chapter" id="chapter-04">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 04</span>
+    <h2>Key Results</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="result-callout">
+      <span class="result-label">SETTLING TIME</span>
+      <span class="result-value">8.0 s → 1.96 s</span>
+      <span class="result-label">OPEN LOOP → PI · 4× FASTER</span>
+    </div>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Metric</th><th scope="col">Open loop</th><th scope="col">PI control</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Settling time</th><td>8.0 s</td><td>1.96 s</td></tr>
+        <tr><th scope="row">Overshoot</th><td>0%</td><td>0%</td></tr>
+        <tr><th scope="row">Shadow dip</th><td>31.7 pts</td><td>9.4 pts</td></tr>
+        <tr><th scope="row">Sustained-disturbance error</th><td>60 pts</td><td>0</td></tr>
+        <tr><th scope="row">Phase margin</th><td>n/a</td><td>90°</td></tr>
+      </tbody>
+    </table>
+
+    <p class="chapter-desc">
+      The shadow dip is the brightness drop during a 1.5 s shadow event; the sustained-disturbance error is the
+      steady-state offset after a lasting drop in ambient light. Brightness is in percentage points.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 05 ============ -->
+<section class="chapter" id="chapter-05">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 05</span>
+    <h2>MATLAB Script</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      One script builds the model, designs the PI controller, prints every number above, and exports
+      Figures 4–6.
+    </p>
+    <p class="chapter-desc">
+      <a class="code-link" href="https://github.com/trauchway/trauchway.github.io/blob/main/assets/autobrightness/TrueTone_ClosedLoop_Rauchway.m" target="_blank" rel="noopener">TrueTone_ClosedLoop_Rauchway.m on GitHub ↗</a>
+      &nbsp;·&nbsp;
+      <a class="code-link" href="assets/autobrightness/TrueTone_ClosedLoop_Rauchway.m" download>Download .m ↓</a>
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 06 ============ -->
+<section class="chapter" id="chapter-06">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 06</span>
+    <h2>What I'd Do Next</h2>
+  </div>
+
+  <div class="chapter-body">
+    <ul class="next-list">
+      <li><strong>Measure a real phone's response.</strong> Record screen brightness against controlled light steps and flicker to identify the actual τ and check the first-order model.</li>
+      <li><strong>Add actuator saturation and anti-windup.</strong> Brightness is limited to 0–100%, so a large lighting change can saturate the output and wind up the integrator. Clamping or back-calculation anti-windup would keep the PI response clean at the limits.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="footer-inner">
+    <img src="assets/headshot.jpg" alt="Teddy Rauchway" class="footer-photo">
+    <div class="footer-title-block">
+      <div class="tb-row"><span>DRAWN BY</span><span>T. Rauchway</span></div>
+      <div class="tb-row"><span>EMAIL</span><span><a href="mailto:tsr53@cornell.edu">tsr53@cornell.edu</a></span></div>
+      <div class="tb-row"><span>GITHUB</span><span><a href="https://github.com/trauchway" target="_blank" rel="noopener">github.com/trauchway</a></span></div>
+      <div class="tb-row"><span>LINKEDIN</span><span><a href="https://www.linkedin.com/in/teddy-rauchway-788741354" target="_blank" rel="noopener">linkedin.com/in/teddy-rauchway-788741354</a></span></div>
+      <div class="tb-row"><span>REV</span><span id="rev-date"></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
