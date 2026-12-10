@@ -4,11 +4,79 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>FMD — Teddy Rauchway</title>
+<title>FMD: FS 90R Trimmer Engine — Teddy Rauchway</title>
 <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
+<style>
+  /* Page-only styles */
+  .sub-head {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin: 8px 0 16px;
+  }
+  .item-list { max-width: 720px; margin: 0 0 40px; }
+  .item-list > div { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .item-list > div:first-child { border-top: 1px solid var(--border); }
+  .item-list h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 6px;
+  }
+  .item-list p { margin: 0; color: var(--text-dim); }
+  .eq-block {
+    max-width: 720px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+    padding: 18px 22px;
+    margin: 0 0 32px;
+    font-family: var(--font-mono);
+    font-size: 0.86rem;
+    line-height: 1.9;
+    color: var(--text);
+    overflow-x: auto;
+  }
+  .eq-block .eq-label {
+    display: inline-block;
+    min-width: 17ch;
+    margin-right: 10px;
+    color: var(--text-faint);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .eq-note {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--text-faint);
+    letter-spacing: 0.04em;
+    max-width: 720px;
+    margin: -20px 0 32px;
+  }
+  .yt-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #000;
+  }
+  .yt-frame iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .video-wrap + .video-wrap { margin-top: 24px; }
+  .chapter-body > .video-wrap:last-child { margin-bottom: 40px; }
+  @media (max-width: 560px) {
+    .eq-block { font-size: 0.78rem; padding: 14px 16px; }
+    .eq-block .eq-label { display: block; min-width: 0; }
+  }
+</style>
 </head>
 <body class="project-page">
 
@@ -23,21 +91,294 @@
   </div>
 </header>
 
+<!-- ============ HERO ============ -->
+<section class="hero hero-media-section" style="--hero-focus: 50% 45%; --hero-focus-mobile: 45% 45%; --hero-bright: 0.45; --hero-gray: 0.35">
+  <div class="hero-media" aria-hidden="true">
+    <img src="assets/fmd/fmd-teardown-parts.jpg" alt="">
+  </div>
+  <span class="bracket bracket-tl" aria-hidden="true"></span>
+  <span class="bracket bracket-tr" aria-hidden="true"></span>
+  <span class="bracket bracket-bl" aria-hidden="true"></span>
+  <span class="bracket bracket-br" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <p class="eyebrow">MAE 3230 · FLUID MECHANICAL DISSECTION · FALL 2026</p>
+    <h1>FMD: FS 90R String Trimmer Engine</h1>
+    <p class="hero-thesis">We took apart a handheld string trimmer and analyzed the fluid mechanics of its small four-stroke engine: intake flow, the carburetor venturi, surface finish, and whether a bigger engine would be worth it.</p>
+  </div>
+  <div class="hero-callout" aria-hidden="true">
+    <span class="dim-line"></span>
+    <span class="callout-label">28.4 cm³ · 0.95 kW @ 7,000 rpm</span>
+  </div>
+  <div class="hero-media-credit" aria-hidden="true">TRIMMER ENGINE, DISASSEMBLED</div>
+</section>
+
 <!-- ============ CHAPTER 01 ============ -->
 <section class="chapter" id="chapter-01">
   <div class="section-head">
-    <span class="section-num">PROJECT</span>
-    <h2>FMD</h2>
+    <span class="section-num">CHAPTER 01</span>
+    <h2>The Device</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="title-block chapter-info">
+      <div class="tb-row tb-title"><span>PROJECT</span><strong>Fluid Mechanical Dissection: FS 90R Trimmer</strong></div>
+      <div class="tb-row"><span>COURSE</span><span>MAE 3230, Cornell University</span></div>
+      <div class="tb-row"><span>TEAM</span><span>Junayed Ridwan, Joe Gavacs, Teddy Rauchway, Chris Weng, Liam Alcalay</span></div>
+      <div class="tb-row"><span>DEVICE</span><span>FS 90R string trimmer, 4-MIX four-stroke engine</span></div>
+      <div class="tb-row"><span>TIMELINE</span><span>Fall 2026</span></div>
+    </div>
+
+    <p class="chapter-desc">
+      The FS 90R is a handheld string trimmer driven by a small four-stroke engine that runs on a premixed
+      gasoline-oil fuel. We disassembled it down to the carburetor, cylinder, fan housing, clutch and drive
+      shaft, then modeled how air and fuel move through it. Air and fuel pass through the carburetor into the
+      cylinder, and the power comes out through the clutch and drive shaft to the cutting head.
+    </p>
+
+    <p class="media-label">Media — Teardown</p>
+
+    <div class="photo-grid">
+      <figure><img src="assets/fmd/fmd-teardown-layout.jpg" alt="The trimmer laid out on the floor with its drive shaft, guard and housing separated from the engine parts"><figcaption>Full trimmer laid out during disassembly</figcaption></figure>
+      <figure><img src="assets/fmd/fmd-teardown-parts.jpg" alt="Engine parts spread on the floor: cylinder, crankcase, recoil starter, fan housing, muffler and orange engine cover"><figcaption>Engine components after teardown</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 ============ -->
+<section class="chapter" id="chapter-02">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 02</span>
+    <h2>Four-Stroke Engine</h2>
+  </div>
+
+  <div class="chapter-body">
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Specification</th><th scope="col">Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Displacement</th><td>28.4 cm³</td></tr>
+        <tr><th scope="row">Bore × stroke</th><td>38 mm × 25 mm</td></tr>
+        <tr><th scope="row">Power</th><td>0.95 kW at 7,000 rpm</td></tr>
+        <tr><th scope="row">Fuel</th><td>50:1 gasoline-to-oil mix</td></tr>
+      </tbody>
+    </table>
+
+    <p class="chapter-desc">
+      We modeled the cylinder as an unsteady, compressible, deforming control volume. The engine completes one
+      thermodynamic power cycle every two crankshaft revolutions, which is four piston strokes.
+    </p>
+
+    <div class="item-list">
+      <div><h3>1. Intake</h3><p>The piston descends and expands the control volume, so cylinder pressure drops below atmospheric. That favorable pressure gradient draws the air-fuel charge past the intake valve.</p></div>
+      <div><h3>2. Compression</h3><p>Both valves seal, and the piston does boundary work to compress the trapped gas nearly adiabatically, raising its pressure and temperature.</p></div>
+      <div><h3>3. Power</h3><p>Spark ignition adds heat rapidly, and the high-pressure gas expands against the moving piston, converting internal energy into shaft work.</p></div>
+      <div><h3>4. Exhaust</h3><p>The exhaust valve opens and the large pressure difference drives an unsteady, choked blowdown. The rising piston then sweeps out the remaining gas.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 ============ -->
+<section class="chapter" id="chapter-03">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 03</span>
+    <h2>Modeling Assumptions</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="item-list">
+      <div><h3>Unsteady flow</h3><p>Pressure, temperature and velocity vary throughout the four-stroke cycle.</p></div>
+      <div><h3>Compressible</h3><p>The air-fuel mixture and exhaust gases change density as pressure and temperature change.</p></div>
+      <div><h3>Viscous flow</h3><p>Friction and boundary-layer effects occur along the cylinder walls, intake passages and valves.</p></div>
+      <div><h3>1D flow approximation</h3><p>Flow is modeled mainly along the direction of the intake and exhaust passages.</p></div>
+      <div><h3>Newtonian fluid</h3><p>Air and combustion gases are treated as Newtonian fluids.</p></div>
+      <div><h3>Quasi-steady approximation</h3><p>Each flow stage can be treated as steady over short intervals.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 ============ -->
+<section class="chapter" id="chapter-04">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 04</span>
+    <h2>Intake Flow &amp; Dimensionless Numbers</h2>
   </div>
 
   <div class="chapter-body">
     <p class="chapter-desc">
-      Each student (not each group -- each student) must provide the link to the FMD entry in your portfolio (not the portfolio in general, not to the youtube video--to the page on your portfolio on which you describe the FMD).  This is due well before the FMD itself.
+      To size the intake flow, we evaluated the engine at wide-open throttle, where airflow and piston speed
+      peak, so the result gives the maximum Reynolds and Mach numbers. The intake passage diameter is the
+      characteristic length. The engine draws one intake stroke every two revolutions.
     </p>
 
+    <div class="eq-block">
+      <div><span class="eq-label">DISPLACEMENT</span>V<sub>d</sub> = πD²L / 4 = 28.35 cm³</div>
+      <div><span class="eq-label">INTAKE FLOW</span>Q̄ = η<sub>v</sub> · V<sub>d</sub> · N / 2,&nbsp; N = 7,000 rev/min</div>
+      <div><span class="eq-label">VELOCITY</span>U₂ = Q / A₂ ≈ 20.8 m/s</div>
+      <div><span class="eq-label">REYNOLDS</span>Re = ρU₂D₂ / μ ≈ 12,400</div>
+      <div><span class="eq-label">MACH</span>Ma = U₂ / c ≈ 0.061</div>
+    </div>
+    <p class="eq-note">The intake flow pulses rather than staying constant. These values are cycle averages.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Case</th><th scope="col">Volumetric efficiency</th><th scope="col">Average intake flow</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Ideal</th><td>η<sub>v</sub> = 1.00</td><td>99.4 L/min</td></tr>
+        <tr><th scope="row">Realistic</th><td>η<sub>v</sub> = 0.80</td><td>79.5 L/min</td></tr>
+      </tbody>
+    </table>
+
     <p class="chapter-desc">
-      This portfolio entry, at the time you submit, will presumably not be complete, and we will not grade the contents.  We only require that (a) there be some minimal page that describes the FMD (it can be a sentence that says "we are taking apart a chainsaw") and you need to submit the link to that page in this canvas assignment.
+      At Re ≈ 12,400 the intake flow is turbulent. At Ma ≈ 0.06 it is far below the usual 0.3 threshold, so
+      compressibility in the intake passage is small even though the gas in the cylinder is compressed.
     </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 05 ============ -->
+<section class="chapter" id="chapter-05">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 05</span>
+    <h2>Design Choices</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      A handheld tool gets tilted and turned every which way, so most of the engine's fluid systems are built
+      to work at any orientation and to keep weight down.
+    </p>
+
+    <div class="item-list">
+      <div><h3>Diaphragm carburetor</h3><p>Fuel is metered by pressure rather than by a gravity-dependent float, which lets the engine run at varying orientations.</p></div>
+      <div><h3>Positive-displacement fuel pump</h3><p>Crankcase pressure fluctuations drive fuel delivery, which suits the low flow rates and needs no separate pump drive.</p></div>
+      <div><h3>4-MIX lubrication</h3><p>Pressure fluctuations circulate the gasoline-oil mixture through internal passages. That removes the separate oil sump, reducing weight and orientation dependence.</p></div>
+      <div><h3>Forced-air cooling</h3><p>An engine-driven fan forces air across the cylinder cooling fins, so no liquid cooling circuit is needed, which saves weight and complexity.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 06 ============ -->
+<section class="chapter" id="chapter-06">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 06</span>
+    <h2>Venturi Pressure Reduction</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      The carburetor narrows the intake from D₁ = 18 mm to a D₂ = 10 mm throat. Air speeds up through the throat
+      and its pressure drops, and that pressure drop pulls fuel from the jet into the airstream.
+    </p>
+
+    <div class="eq-block">
+      <div><span class="eq-label">CONTINUITY</span>A₁U₁ = A₂U₂ = Q</div>
+      <div><span class="eq-label">BERNOULLI</span>p₁ − p₂ = ½ρ(U₂² − U₁²) + Δp<sub>L</sub></div>
+      <div><span class="eq-label">FUEL DELIVERY</span>Q<sub>f</sub> = C<sub>d</sub>A<sub>j</sub> √(2(p<sub>f</sub> − p₂) / ρ<sub>f</sub>)</div>
+      <div><span class="eq-label">NO LOSSES</span>p₁ − p₂ = (8ρQ² / π²)(1/D₂⁴ − 1/D₁⁴)</div>
+    </div>
+    <p class="eq-note">Q = 79.5 L/min, ρ = 1.2 kg/m³. U₁ ≈ 5.2 m/s at the inlet and U₂ ≈ 16.9 m/s at a 10 mm throat.</p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Throat diameter</th><th scope="col">Ideal pressure reduction</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">10 mm</th><td>154.5 Pa</td></tr>
+        <tr><th scope="row">8 mm</th><td>400.6 Pa</td></tr>
+      </tbody>
+    </table>
+
+    <div class="result-callout">
+      <span class="result-label">20% SMALLER THROAT →</span>
+      <span class="result-value">159% more suction</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 07 ============ -->
+<section class="chapter" id="chapter-07">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 07</span>
+    <h2>Mirror-Smooth or Slightly Rough?</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      Should the intake passage be polished smooth? At Re ≈ 12,400 the flow is turbulent, so wall roughness
+      changes the friction factor, and the pressure loss follows ΔP = f(L/D)(ρU²/2).
+    </p>
+
+    <div class="item-list">
+      <div><h3>Mirror-smooth</h3><p>Minimizes friction, but fuel films may form on the walls.</p></div>
+      <div><h3>Slightly rough</h3><p>May improve fuel dispersion and air-fuel mixing.</p></div>
+      <div><h3>Excessively rough</h3><p>Increases frictional losses and restricts airflow.</p></div>
+    </div>
+
+    <p class="chapter-desc">
+      A slightly textured surface strikes a balance between fuel distribution, airflow efficiency and engine
+      performance.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 08 ============ -->
+<section class="chapter" id="chapter-08">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 08</span>
+    <h2>Would a Larger Engine Be Worth It?</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      We scaled every length in the engine by a factor λ to see how power and weight change together.
+    </p>
+
+    <div class="eq-block">
+      <div><span class="eq-label">DISPLACEMENT</span>V<sub>d</sub> ∝ λ³,&nbsp; engine mass m ∝ λ³</div>
+      <div><span class="eq-label">PISTON SPEED</span>S̄<sub>p</sub> = 2S(N / 60) → breathing limit caps N ∝ 1/λ</div>
+      <div><span class="eq-label">POWER</span>P<sub>b</sub> = BMEP · V<sub>d</sub> · N / 120 ∝ λ³ · (1/λ) = λ²</div>
+      <div><span class="eq-label">POWER / WEIGHT</span>P<sub>b</sub> / m ∝ λ² / λ³ = 1/λ</div>
+    </div>
+
+    <div class="item-list">
+      <div><h3>Pros</h3><p>Higher absolute torque and power. Higher Re reduces relative viscous wall friction, and a lower surface-to-volume ratio improves thermal efficiency.</p></div>
+      <div><h3>Cons</h3><p>Mass grows faster (λ³) than power (λ²). Higher reciprocating inertia lowers the maximum rpm, valve and port areas must grow to avoid choking (Ma → 0.5–0.6), and fuel burn goes up.</p></div>
+    </div>
+
+    <div class="result-callout">
+      <span class="result-label">VERDICT</span>
+      <span class="result-value">Not worth it</span>
+    </div>
+    <p class="chapter-desc">
+      Scaling up lowers the power-to-weight ratio (∝ 1/λ) and hurts ergonomics, and 0.95 kW already handles
+      virtually all cutting loads for a handheld trimmer.
+    </p>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 09 ============ -->
+<section class="chapter" id="chapter-09">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 09</span>
+    <h2>Videos</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="video-wrap">
+      <div class="yt-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/K38nA2qXC3g" title="FMD video 1" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="video-caption"><a href="https://youtu.be/K38nA2qXC3g" target="_blank" rel="noopener">Watch on YouTube →</a></p>
+    </div>
+
+    <div class="video-wrap">
+      <div class="yt-frame">
+        <iframe src="https://www.youtube-nocookie.com/embed/PFr1J-TLaeA" title="FMD video 2" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="video-caption"><a href="https://youtu.be/PFr1J-TLaeA" target="_blank" rel="noopener">Watch on YouTube →</a></p>
+    </div>
   </div>
 </section>
 
