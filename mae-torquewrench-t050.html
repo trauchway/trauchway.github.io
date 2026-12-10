@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Torque Wrench Design — Teddy Rauchway</title>
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  /* Page-only styles: placeholders, tools BOM, reflection */
+  .ph {
+    font-family: var(--font-mono);
+    font-size: 0.78em;
+    letter-spacing: 0.04em;
+    color: var(--signal-blue);
+    border: 1px dashed var(--signal-blue);
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .sub-head {
+    font-family: var(--font-mono);
+    font-size: 0.74rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin: 0 0 16px;
+  }
+  .result-callout .result-value.fail { color: var(--text); }
+  .tools-bom { max-width: 720px; margin: 0 0 40px; padding: 0; }
+  .tools-bom td:nth-child(2) { width: 160px; }
+  .reflect-list { max-width: 720px; margin: 0 0 40px; }
+  .reflect-list h3 {
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .reflect-list > div { padding: 18px 0; border-bottom: 1px solid var(--border); }
+  .reflect-list > div:first-child { border-top: 1px solid var(--border); }
+  .reflect-list p { margin: 0; color: var(--text-dim); }
+  @media (max-width: 560px) {
+    .tools-bom { font-size: 0.82rem; }
+    .tools-bom td { padding: 12px 6px; }
+    .tools-bom td:first-child { width: 32px; }
+    .tools-bom td:nth-child(2) { width: 96px; }
+    .ph { white-space: normal; }
+  }
+</style>
+</head>
+<body class="project-page">
+
+<!-- ============ NAV ============ -->
+<header class="nav">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-mark">T.R.</a>
+    <nav class="nav-links">
+      <a href="index.html#projects">← Back to Portfolio</a>
+      <a href="assets/resume.pdf" class="nav-resume" download>Resume ↓</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero hero-text">
+  <span class="bracket bracket-tl" aria-hidden="true"></span>
+  <span class="bracket bracket-tr" aria-hidden="true"></span>
+  <span class="bracket bracket-bl" aria-hidden="true"></span>
+  <span class="bracket bracket-br" aria-hidden="true"></span>
+  <div class="hero-inner">
+    <p class="eyebrow">MAE 3270 · CORNELL · FALL 2026</p>
+    <h1>Torque Wrench Design: 600 in-lbf, 3/8" Drive</h1>
+    <p class="hero-thesis">A non-ratcheting, horizontally indicating beam torque wrench, sized by hand calculation and checked in FEM against deflection, yield, crack-growth and fatigue targets at 600 in-lbf.</p>
+  </div>
+  <div class="hero-callout" aria-hidden="true">
+    <span class="dim-line"></span>
+    <span class="callout-label">RATED: 600 in-lbf · F = 37.5 lbf @ L = 16 in</span>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 01 ============ -->
+<section class="chapter" id="chapter-01">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 01</span>
+    <h2>Design Requirements</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="title-block chapter-info">
+      <div class="tb-row tb-title"><span>PROJECT</span><strong>3/8" Drive Beam Torque Wrench, 600 in-lbf</strong></div>
+      <div class="tb-row"><span>COURSE</span><span>MAE 3270, Cornell University</span></div>
+      <div class="tb-row"><span>DESIGNER</span><span>Teddy Rauchway</span></div>
+      <div class="tb-row"><span>WORKED WITH</span><span><span class="ph">[NAME or Individual]</span></span></div>
+      <div class="tb-row"><span>TIMELINE</span><span>Fall 2026</span></div>
+    </div>
+
+    <p class="chapter-desc">
+      The wrench is non-ratcheting and horizontally indicating: the beam bends in the plane of the handle, and
+      the tip deflection under load is what shows the applied torque.
+    </p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Requirement</th><th scope="col">Target</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tip deflection at rated torque</th><td>≥ 1.0 in</td></tr>
+        <tr><th scope="row">Safety factor, yield</th><td>≥ 2</td></tr>
+        <tr><th scope="row">Safety factor, crack growth</th><td>≥ 2 (0.04 in assumed crack)</td></tr>
+        <tr><th scope="row">Safety factor, fatigue</th><td>≥ 1.5 (±600 in-lbf, 10<sup>5</sup> cycles)</td></tr>
+        <tr><th scope="row">Also optimize</th><td>Cost, weight, recyclability, corrosion resistance, machinability</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 02 ============ -->
+<section class="chapter" id="chapter-02">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 02</span>
+    <h2>Baseline Design</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="chapter-desc">
+      The starting point was an M42 steel beam with L = 16 in, h = 0.45 in and b = 0.50 in, checked by hand and in FEM.
+    </p>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Quantity</th><th scope="col">Hand calc</th><th scope="col">FEM</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Max normal stress</th><td>35.56 ksi</td><td><span class="ph">[FEM_STRESS]</span></td></tr>
+        <tr><th scope="row">Load point deflection</th><td>0.421 in</td><td><span class="ph">[FEM_DEFL]</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub-head">WHY FEM AND HAND VALUES DIFFER</p>
+    <p class="chapter-desc"><strong>Stress:</strong> <span class="ph">[BASELINE_STRESS_NOTE]</span></p>
+    <p class="chapter-desc"><strong>Deflection:</strong> <span class="ph">[BASELINE_DEFL_NOTE]</span></p>
+
+    <div class="result-callout">
+      <span class="result-label">BASELINE</span>
+      <span class="result-value fail">FAILS 2 OF 4</span>
+      <span class="result-label">DEFLECTION 0.42 in (NEED ≥ 1.0) · CRACK GROWTH SF 1.06 (NEED ≥ 2)</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 03 ============ -->
+<section class="chapter" id="chapter-03">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 03</span>
+    <h2>My Design</h2>
+  </div>
+
+  <div class="chapter-body">
+    <p class="sub-head">CAD · KEY DIMENSIONS</p>
+    <div class="media-placeholder">[CAD_IMAGES] · CAD views with all key dimensions</div>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Dimension</th><th scope="col">Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Length, L</th><td>16 in</td></tr>
+        <tr><th scope="row">Beam height, h</th><td>0.29 in</td></tr>
+        <tr><th scope="row">Beam width, b</th><td>0.82 in</td></tr>
+        <tr><th scope="row">Drive</th><td>3/8 in square, 0.5 in tall</td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub-head">MATERIAL · <span class="ph">[MATERIAL]</span></p>
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Property</th><th scope="col">Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Elastic modulus, E</th><td><span class="ph">[E]</span></td></tr>
+        <tr><th scope="row">Yield strength</th><td><span class="ph">[YIELD]</span></td></tr>
+        <tr><th scope="row">Fracture toughness, K<sub>IC</sub></th><td><span class="ph">[KIC]</span></td></tr>
+        <tr><th scope="row">Fatigue strength (10<sup>5</sup>)</th><td><span class="ph">[FATIGUE_STRENGTH]</span></td></tr>
+        <tr><th scope="row">Density</th><td><span class="ph">[DENSITY]</span></td></tr>
+        <tr><th scope="row">Cost per lb</th><td><span class="ph">[COST_PER_LB]</span></td></tr>
+      </tbody>
+    </table>
+
+    <p class="sub-head">FEM SETUP</p>
+    <p class="chapter-desc">
+      The upper 0.4 in of the square drive is clamped, and the rated torque is applied as a tip load
+      F = T/L = 600 / 16 = 37.5 lbf.
+    </p>
+    <div class="media-placeholder">[BC_IMAGE] · load and boundary conditions</div>
+
+    <p class="sub-head">MAX NORMAL STRESS</p>
+    <div class="media-placeholder">[STRESS_CONTOUR_IMAGE] · max normal stress contour</div>
+
+    <p class="sub-head">RESULTS</p>
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Quantity</th><th scope="col">Hand calc</th><th scope="col">FEM</th><th scope="col">Target</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Max normal stress</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>n/a</td></tr>
+        <tr><th scope="row">Tip deflection</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 1.0 in</td></tr>
+        <tr><th scope="row">SF, yield</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 2</td></tr>
+        <tr><th scope="row">SF, crack growth</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 2</td></tr>
+        <tr><th scope="row">SF, fatigue</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 1.5</td></tr>
+      </tbody>
+    </table>
+
+    <table class="spec-table">
+      <thead>
+        <tr><th scope="col">Weight &amp; cost</th><th scope="col">Value</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Weight</th><td><span class="ph">[WEIGHT_LB]</span></td></tr>
+        <tr><th scope="row">Material cost</th><td><span class="ph">[COST_USD]</span></td></tr>
+      </tbody>
+    </table>
+    <p class="chapter-desc"><span class="ph">[WEIGHT_COST_NOTES]</span> · recyclability, machinability, corrosion resistance</p>
+
+    <p class="sub-head">TOOLS</p>
+    <table class="bom-table tools-bom">
+      <thead>
+        <tr><th>ITEM</th><th>COMPONENT</th><th>SPEC</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td>Hand calcs</td><td>Python script</td></tr>
+        <tr><td>02</td><td>CAD</td><td>Fusion</td></tr>
+        <tr><td>03</td><td>FEM</td><td>ANSYS</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CHAPTER 04 ============ -->
+<section class="chapter" id="chapter-04">
+  <div class="section-head">
+    <span class="section-num">CHAPTER 04</span>
+    <h2>Reflection</h2>
+  </div>
+
+  <div class="chapter-body">
+    <div class="reflect-list">
+      <div>
+        <h3>Beyond the numbers</h3>
+        <p>Other environmental, economic, safety or aesthetic factors for a product I would sell. <span class="ph">[REFLECTION_TEXT]</span></p>
+      </div>
+      <div>
+        <h3>What I'd still need to learn</h3>
+        <p>Knowledge and skills I'd still need to design, cost and manufacture it. <span class="ph">[REFLECTION_TEXT]</span></p>
+      </div>
+      <div>
+        <h3>How I'd learn it</h3>
+        <p>How I'd acquire them beyond web and AI searches. <span class="ph">[REFLECTION_TEXT]</span></p>
+      </div>
+      <div>
+        <h3>Lifelong learning</h3>
+        <p>Why lifelong learning matters for engineers and how I plan to approach it. <span class="ph">[REFLECTION_TEXT]</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="footer-inner">
+    <img src="assets/headshot.jpg" alt="Teddy Rauchway" class="footer-photo">
+    <div class="footer-title-block">
+      <div class="tb-row"><span>DRAWN BY</span><span>T. Rauchway</span></div>
+      <div class="tb-row"><span>EMAIL</span><span><a href="mailto:tsr53@cornell.edu">tsr53@cornell.edu</a></span></div>
+      <div class="tb-row"><span>GITHUB</span><span><a href="https://github.com/trauchway" target="_blank" rel="noopener">github.com/trauchway</a></span></div>
+      <div class="tb-row"><span>LINKEDIN</span><span><a href="https://www.linkedin.com/in/teddy-rauchway-788741354" target="_blank" rel="noopener">linkedin.com/in/teddy-rauchway-788741354</a></span></div>
+      <div class="tb-row"><span>REV</span><span id="rev-date"></span></div>
+    </div>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
