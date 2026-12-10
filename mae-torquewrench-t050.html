@@ -20,6 +20,29 @@
     padding: 1px 6px;
     white-space: nowrap;
   }
+  .plot-fig {
+    max-width: 860px;
+    margin: 0 0 40px;
+    border: 1px solid var(--border);
+    background: var(--bg-elevated);
+  }
+  .plot-fig a { display: block; background: #fff; padding: 10px; }
+  .plot-fig img { display: block; width: 100%; height: auto; }
+  .plot-fig figcaption {
+    font-size: 0.92rem;
+    color: var(--text-dim);
+    padding: 14px 16px;
+    border-top: 1px solid var(--border);
+  }
+  .plot-fig figcaption strong {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    color: var(--text-faint);
+    margin-bottom: 6px;
+  }
   .sub-head {
     font-family: var(--font-mono);
     font-size: 0.74rem;
@@ -47,6 +70,7 @@
     .tools-bom td:first-child { width: 32px; }
     .tools-bom td:nth-child(2) { width: 96px; }
     .ph { white-space: normal; }
+    .plot-fig a { padding: 6px; }
   }
 </style>
 </head>
@@ -76,7 +100,7 @@
   </div>
   <div class="hero-callout" aria-hidden="true">
     <span class="dim-line"></span>
-    <span class="callout-label">RATED: 600 in-lbf · F = 37.5 lbf @ L = 16 in</span>
+    <span class="callout-label">RATED: 600 in-lbf · F = 29.27 lbf @ L = 20.5 in</span>
   </div>
 </section>
 
@@ -125,7 +149,8 @@
 
   <div class="chapter-body">
     <p class="chapter-desc">
-      The starting point was an M42 steel beam with L = 16 in, h = 0.45 in and b = 0.50 in, checked by hand and in FEM.
+      The starting point was an M42 steel beam with L = 16 in, h = 0.45 in and b = 0.50 in, loaded with
+      F = T/L = 37.5 lbf at the tip and checked by hand and in FEM.
     </p>
 
     <table class="spec-table">
@@ -133,14 +158,27 @@
         <tr><th scope="col">Quantity</th><th scope="col">Hand calc</th><th scope="col">FEM</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Max normal stress</th><td>35.56 ksi</td><td><span class="ph">[FEM_STRESS]</span></td></tr>
-        <tr><th scope="row">Load point deflection</th><td>0.421 in</td><td><span class="ph">[FEM_DEFL]</span></td></tr>
+        <tr><th scope="row">Max normal stress</th><td>35.56 ksi</td><td>34.22 ksi on the beam face<br>(74.88 ksi peak at the drive corner)</td></tr>
+        <tr><th scope="row">Load point deflection</th><td>0.421 in</td><td>0.467 in</td></tr>
       </tbody>
     </table>
 
     <p class="sub-head">WHY FEM AND HAND VALUES DIFFER</p>
-    <p class="chapter-desc"><strong>Stress:</strong> <span class="ph">[BASELINE_STRESS_NOTE]</span></p>
-    <p class="chapter-desc"><strong>Deflection:</strong> <span class="ph">[BASELINE_DEFL_NOTE]</span></p>
+    <p class="chapter-desc"><strong>Stress:</strong> The 74.88 ksi peak sits at the sharp corner where the drive meets the beam, a stress concentration that beam theory does not model and that keeps rising as the mesh is refined. Just off that corner, on the beam face, FEM reads 34.22 ksi, within about 4% of the 35.56 ksi hand value.</p>
+    <p class="chapter-desc"><strong>Deflection:</strong> The hand calc treats the beam as a cantilever with a perfectly rigid wall at the drive axis. In FEM only the top of the drive is clamped, so the drive and the beam around it also flex, and the reported maximum is at the far corner of the bar, which adds to the 0.421 in from beam bending alone.</p>
+
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/baseline-stress.png" target="_blank" rel="noopener"><img src="assets/torquewrench/baseline-stress.png" alt="Ansys normal stress contour on the baseline wrench, max 74,878 psi at the drive corner" loading="lazy"></a>
+      <figcaption><strong>BASELINE · NORMAL STRESS (Z), psi</strong>Peak ±74.9 ksi at the drive-to-beam corner; the rest of the beam sits well below it.</figcaption>
+    </figure>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/baseline-stress-local.png" target="_blank" rel="noopener"><img src="assets/torquewrench/baseline-stress-local.png" alt="Close-up of baseline stress near the drive with a probe reading 34,217 psi on the beam face" loading="lazy"></a>
+      <figcaption><strong>BASELINE · STRESS NEAR THE DRIVE</strong>Probe on the beam face reads 34,217 psi, close to the 35.56 ksi hand calc.</figcaption>
+    </figure>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/baseline-deflection.png" target="_blank" rel="noopener"><img src="assets/torquewrench/baseline-deflection.png" alt="Ansys total deformation of the baseline wrench, max 0.46653 in at the tip" loading="lazy"></a>
+      <figcaption><strong>BASELINE · TOTAL DEFORMATION, in</strong>Tip moves 0.467 in, well short of the 1.0 in requirement.</figcaption>
+    </figure>
 
     <div class="result-callout">
       <span class="result-label">BASELINE</span>
@@ -158,18 +196,32 @@
   </div>
 
   <div class="chapter-body">
-    <p class="sub-head">CAD · KEY DIMENSIONS</p>
-    <div class="media-placeholder">[CAD_IMAGES] · CAD views with all key dimensions</div>
+    <p class="chapter-desc">
+      To reach the 1.0 in deflection target, the final design is longer and slimmer than the baseline: a
+      0.400 × 0.400 in bar with the load point 20.5 in from the drive, and 0.050 in fillets on the drive corners
+      to soften the stress concentration.
+    </p>
+
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/drawing.png" target="_blank" rel="noopener"><img src="assets/torquewrench/drawing.png" alt="Engineering drawing of the torque wrench: top, side, drive end and isometric views with dimensions" loading="lazy"></a>
+      <figcaption><strong>CAD · DRAWING WITH KEY DIMENSIONS</strong>20.875 in overall, 20.500 in from drive center to load point, 0.400 × 0.400 in handle, 3/8 in square drive 0.500 in tall with R0.050 corners.</figcaption>
+    </figure>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/cad-iso.png" target="_blank" rel="noopener"><img src="assets/torquewrench/cad-iso.png" alt="Isometric CAD model of the torque wrench" loading="lazy"></a>
+      <figcaption><strong>CAD · MODEL</strong>Isometric view of the final model.</figcaption>
+    </figure>
 
     <table class="spec-table">
       <thead>
         <tr><th scope="col">Dimension</th><th scope="col">Value</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Length, L</th><td>16 in</td></tr>
-        <tr><th scope="row">Beam height, h</th><td>0.29 in</td></tr>
-        <tr><th scope="row">Beam width, b</th><td>0.82 in</td></tr>
-        <tr><th scope="row">Drive</th><td>3/8 in square, 0.5 in tall</td></tr>
+        <tr><th scope="row">Drive center to load point, L</th><td>20.500 in</td></tr>
+        <tr><th scope="row">Total handle length</th><td>20.875 in</td></tr>
+        <tr><th scope="row">Handle cross-section (W × T)</th><td>0.400 × 0.400 in</td></tr>
+        <tr><th scope="row">Drive</th><td>3/8 in square, 0.500 in tall</td></tr>
+        <tr><th scope="row">Drive corner fillets</th><td>R0.050 in (4×)</td></tr>
+        <tr><th scope="row">Drive center to rear edge</th><td>0.375 in</td></tr>
       </tbody>
     </table>
 
@@ -190,22 +242,35 @@
 
     <p class="sub-head">FEM SETUP</p>
     <p class="chapter-desc">
-      The upper 0.4 in of the square drive is clamped, and the rated torque is applied as a tip load
-      F = T/L = 600 / 16 = 37.5 lbf.
+      The upper 0.4 in of the square drive is clamped (A), and the rated torque is applied as a tip load (B),
+      F = T/L = 600 / 20.5 = 29.27 lbf.
     </p>
-    <div class="media-placeholder">[BC_IMAGE] · load and boundary conditions</div>
-
-    <p class="sub-head">MAX NORMAL STRESS</p>
-    <div class="media-placeholder">[STRESS_CONTOUR_IMAGE] · max normal stress contour</div>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/boundary-conditions.png" target="_blank" rel="noopener"><img src="assets/torquewrench/boundary-conditions.png" alt="Ansys setup: fixed displacement on the drive and a 29.268 lbf force at the tip" loading="lazy"></a>
+      <figcaption><strong>FEM · LOAD AND BOUNDARY CONDITIONS</strong>A: displacement constraint on the drive. B: 29.268 lbf at the load point.</figcaption>
+    </figure>
 
     <p class="sub-head">RESULTS</p>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/stress.png" target="_blank" rel="noopener"><img src="assets/torquewrench/stress.png" alt="Ansys normal stress contour on the final wrench, max 105,880 psi at the drive corner" loading="lazy"></a>
+      <figcaption><strong>FEM · NORMAL STRESS (Z), psi</strong>Peak ±105.9 ksi at the drive-to-beam corner.</figcaption>
+    </figure>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/stress-local.png" target="_blank" rel="noopener"><img src="assets/torquewrench/stress-local.png" alt="Close-up of stress near the filleted drive with a probe reading 55,117 psi on the beam face" loading="lazy"></a>
+      <figcaption><strong>FEM · STRESS NEAR THE DRIVE</strong>Probe on the beam face just off the corner reads 55,117 psi.</figcaption>
+    </figure>
+    <figure class="plot-fig">
+      <a href="assets/torquewrench/deflection.png" target="_blank" rel="noopener"><img src="assets/torquewrench/deflection.png" alt="Ansys total deformation of the final wrench, max 1.3839 in at the tip" loading="lazy"></a>
+      <figcaption><strong>FEM · TOTAL DEFORMATION, in</strong>Tip moves 1.384 in at 600 in-lbf, past the 1.0 in requirement.</figcaption>
+    </figure>
+
     <table class="spec-table">
       <thead>
         <tr><th scope="col">Quantity</th><th scope="col">Hand calc</th><th scope="col">FEM</th><th scope="col">Target</th></tr>
       </thead>
       <tbody>
-        <tr><th scope="row">Max normal stress</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>n/a</td></tr>
-        <tr><th scope="row">Tip deflection</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 1.0 in</td></tr>
+        <tr><th scope="row">Max normal stress</th><td><span class="ph">[HAND]</span></td><td>55.12 ksi on the beam face<br>(105.9 ksi peak at the drive corner)</td><td>n/a</td></tr>
+        <tr><th scope="row">Tip deflection</th><td><span class="ph">[HAND]</span></td><td>1.384 in</td><td>≥ 1.0 in</td></tr>
         <tr><th scope="row">SF, yield</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 2</td></tr>
         <tr><th scope="row">SF, crack growth</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 2</td></tr>
         <tr><th scope="row">SF, fatigue</th><td><span class="ph">[HAND]</span></td><td><span class="ph">[FEM]</span></td><td>≥ 1.5</td></tr>
