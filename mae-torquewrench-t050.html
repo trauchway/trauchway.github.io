@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 <style>
   /* Page-only styles: placeholders, tools BOM, reflection */
-  .ph {
+  .ph-unused {
     font-family: var(--font-mono);
     font-size: 0.78em;
     letter-spacing: 0.04em;
@@ -69,7 +69,7 @@
     .tools-bom td { padding: 12px 6px; }
     .tools-bom td:first-child { width: 32px; }
     .tools-bom td:nth-child(2) { width: 96px; }
-    .ph { white-space: normal; }
+    .ph-unused { white-space: normal; }
     .plot-fig a { padding: 6px; }
   }
 </style>
@@ -116,7 +116,7 @@
       <div class="tb-row tb-title"><span>PROJECT</span><strong>3/8" Drive Beam Torque Wrench, 600 in-lbf</strong></div>
       <div class="tb-row"><span>COURSE</span><span>MAE 3270, Cornell University</span></div>
       <div class="tb-row"><span>DESIGNER</span><span>Teddy Rauchway</span></div>
-      <div class="tb-row"><span>WORKED WITH</span><span><span class="ph">[NAME or Individual]</span></span></div>
+      <div class="tb-row"><span>WORKED WITH</span><span>Individual</span></div>
       <div class="tb-row"><span>TIMELINE</span><span>Fall 2026</span></div>
     </div>
 
@@ -233,10 +233,10 @@
       <tbody>
         <tr><th scope="row">Elastic modulus, E</th><td>29.7 × 10<sup>6</sup> psi</td></tr>
         <tr><th scope="row">Yield strength</th><td>140 ksi</td></tr>
-        <tr><th scope="row">Fracture toughness, K<sub>IC</sub></th><td><span class="ph">[KIC]</span></td></tr>
+        <tr><th scope="row">Fracture toughness, K<sub>IC</sub></th><td>≈ 60 ksi√in (estimate)</td></tr>
         <tr><th scope="row">Fatigue strength (10<sup>5</sup>)</th><td>94 ksi (endurance value, conservative at 10<sup>5</sup>)</td></tr>
         <tr><th scope="row">Density</th><td>0.284 lb/in<sup>3</sup></td></tr>
-        <tr><th scope="row">Cost per lb</th><td><span class="ph">[COST_PER_LB]</span></td></tr>
+        <tr><th scope="row">Cost per lb</th><td>≈ $5 (estimate, retail heat-treated bar)</td></tr>
       </tbody>
     </table>
 
@@ -272,7 +272,7 @@
         <tr><th scope="row">Max normal stress</th><td>56.25 ksi</td><td>55.12 ksi on the beam face<br>(105.9 ksi peak at the drive corner)</td><td>n/a</td></tr>
         <tr><th scope="row">Tip deflection</th><td>1.327 in</td><td>1.384 in</td><td>≥ 1.0 in</td></tr>
         <tr><th scope="row">SF, yield</th><td>2.49</td><td>2.54</td><td>≥ 2</td></tr>
-        <tr><th scope="row">SF, crack growth</th><td><span class="ph">[KIC]</span> ÷ 22.3 ksi√in</td><td><span class="ph">[KIC]</span> ÷ 21.9 ksi√in</td><td>≥ 2</td></tr>
+        <tr><th scope="row">SF, crack growth</th><td>2.69</td><td>2.74</td><td>≥ 2</td></tr>
         <tr><th scope="row">SF, fatigue</th><td>1.67</td><td>1.71</td><td>≥ 1.5</td></tr>
       </tbody>
     </table>
@@ -283,13 +283,13 @@
       </thead>
       <tbody>
         <tr><th scope="row">Weight</th><td>0.97 lb (3.41 in<sup>3</sup> of steel)</td></tr>
-        <tr><th scope="row">Material cost</th><td><span class="ph">[COST_USD]</span></td></tr>
+        <tr><th scope="row">Material cost</th><td>≈ $5 (estimate)</td></tr>
       </tbody>
     </table>
     <p class="chapter-desc">
       Hand calcs use M = 600 in-lbf at the drive axis, σ = 6M/(bh<sup>2</sup>), δ = FL<sup>3</sup>/(3EI) and, for the
       0.04 in surface crack, K = 1.12σ√(πa). FEM safety factors use the 55.12 ksi beam-face stress, not the corner
-      peak. Crack growth needs K<sub>IC</sub> ≥ 44.7 ksi√in to reach SF 2.
+      peak. K<sub>IC</sub> and cost are estimates; crack growth needs K<sub>IC</sub> ≥ 44.7 ksi√in to reach SF 2, so the estimate leaves margin.
     </p>
     <p class="chapter-desc">
       4140 is a plain low-alloy steel, so it recycles in the normal steel scrap stream. It machines well in the
